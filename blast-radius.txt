@@ -1,0 +1,9 @@
+$ git diff main --name-status
+M	README.md
+A	estimate/api.py
+A	estimate/static/index.html
+A	tests/test_api.py
+$ git diff main --stat -- estimate/pricing.py estimate/render.py estimate/cli.py estimate/__main__.py tests/test_pricing.py tests/test_cli.py examples/ .github/ pyproject.toml
+(no output: none of these files changed)
+$ python blast_radius_check.py
+compared API vs CLI total for discount 0..100: 101 equal, 0 different

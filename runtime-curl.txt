@@ -1,0 +1,15 @@
+$ python -m estimate.api
+Serving on http://127.0.0.1:8000/
+
+$ curl -s -X POST http://127.0.0.1:8000/api/estimate -d '{"items": <kitchen.json>, "discount": 10}'
+{"subtotal_cents": 166500, "discount_percent": 10, "discount_cents": 16650, "vat_cents": 28472, "total_cents": 178322, "formatted": {"subtotal": "1,665.00 EUR", "discount": "166.50 EUR", "vat": "284.72 EUR", "total": "1,783.22 EUR"}}  [HTTP 200]
+$ curl -s -X POST http://127.0.0.1:8000/api/estimate -d '{"items": <kitchen.json>, "discount": 0}'
+{"subtotal_cents": 166500, "discount_percent": 0, "discount_cents": 0, "vat_cents": 31635, "total_cents": 198135, "formatted": {"subtotal": "1,665.00 EUR", "discount": "0.00 EUR", "vat": "316.35 EUR", "total": "1,981.35 EUR"}}  [HTTP 200]
+$ curl -s -X POST http://127.0.0.1:8000/api/estimate -d '{"items": <kitchen.json>, "discount": 100}'
+{"subtotal_cents": 166500, "discount_percent": 100, "discount_cents": 166500, "vat_cents": 0, "total_cents": 0, "formatted": {"subtotal": "1,665.00 EUR", "discount": "1,665.00 EUR", "vat": "0.00 EUR", "total": "0.00 EUR"}}  [HTTP 200]
+$ curl -s -X POST http://127.0.0.1:8000/api/estimate -d '{"items": <kitchen.json>, "discount": 150}'
+{"error": "discount must be between 0 and 100, got 150"}  [HTTP 400]
+$ curl -s -X POST http://127.0.0.1:8000/api/estimate -d '{not json'
+{"error": "body is not valid JSON"}  [HTTP 400]
+$ curl -s -o /dev/null -w '%{http_code} %{content_type}' http://127.0.0.1:8000/
+200 text/html; charset=utf-8

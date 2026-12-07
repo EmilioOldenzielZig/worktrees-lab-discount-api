@@ -1,0 +1,10 @@
+$ python -m estimate examples/kitchen.json --discount 10
+Remove old tiles (m2)         12 x     18.00 EUR     216.00 EUR
+Wall tiles (m2)               12 x     42.50 EUR     510.00 EUR
+Tiler labour (hours)          10 x     55.00 EUR     550.00 EUR
+Sink and tap                   1 x    389.00 EUR     389.00 EUR
+
+Subtotal                                        1,665.00 EUR
+Discount (10%)                                   -166.50 EUR
+VAT                                               284.72 EUR
+Total                                           1,783.22 EUR

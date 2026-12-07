@@ -1,0 +1,4 @@
+$ git worktree add ../redcheck main && cp tests/test_api.py ../redcheck/tests/ && cd ../redcheck && python -m unittest tests.test_api
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

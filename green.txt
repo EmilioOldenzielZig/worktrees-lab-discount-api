@@ -1,0 +1,35 @@
+$ git rev-parse --short HEAD
+6ddd0a6
+$ python -m unittest -v
+test_discount_defaults_to_zero (tests.test_api.EstimateFunctionTest.test_discount_defaults_to_zero) ... ok
+test_full_discount_is_free (tests.test_api.EstimateFunctionTest.test_full_discount_is_free) ... ok
+test_invalid_discounts_raise (tests.test_api.EstimateFunctionTest.test_invalid_discounts_raise) ... ok
+test_invalid_items_raise (tests.test_api.EstimateFunctionTest.test_invalid_items_raise) ... ok
+test_kitchen_with_ten_percent_discount (tests.test_api.EstimateFunctionTest.test_kitchen_with_ten_percent_discount) ... ok
+test_zero_discount_matches_plain_total (tests.test_api.EstimateFunctionTest.test_zero_discount_matches_plain_total) ... ok
+test_index_page_is_served (tests.test_api.HttpApiTest.test_index_page_is_served) ... 127.0.0.1 - - [07/Dec/2026 14:54:09] "GET / HTTP/1.1" 200 -
+ok
+test_post_invalid_discount_is_400 (tests.test_api.HttpApiTest.test_post_invalid_discount_is_400) ... 127.0.0.1 - - [07/Dec/2026 14:54:09] "POST /api/estimate HTTP/1.1" 400 -
+ok
+test_post_kitchen_with_discount (tests.test_api.HttpApiTest.test_post_kitchen_with_discount) ... 127.0.0.1 - - [07/Dec/2026 14:54:09] "POST /api/estimate HTTP/1.1" 200 -
+ok
+test_post_malformed_json_is_400 (tests.test_api.HttpApiTest.test_post_malformed_json_is_400) ... 127.0.0.1 - - [07/Dec/2026 14:54:09] "POST /api/estimate HTTP/1.1" 400 -
+ok
+test_unknown_path_is_404 (tests.test_api.HttpApiTest.test_unknown_path_is_404) ... 127.0.0.1 - - [07/Dec/2026 14:54:09] "GET /nope HTTP/1.1" 404 -
+ok
+test_discount_line_only_when_discounted (tests.test_cli.CliTest.test_discount_line_only_when_discounted) ... ok
+test_euros_formats_cents (tests.test_cli.CliTest.test_euros_formats_cents) ... ok
+test_kitchen_example_prints_totals (tests.test_cli.CliTest.test_kitchen_example_prints_totals) ... ok
+test_discount_hundred_percent_is_free (tests.test_pricing.PricingTest.test_discount_hundred_percent_is_free) ... ok
+test_discount_rounds_half_up (tests.test_pricing.PricingTest.test_discount_rounds_half_up) ... ok
+test_discount_ten_percent_on_kitchen (tests.test_pricing.PricingTest.test_discount_ten_percent_on_kitchen) ... ok
+test_discount_zero_changes_nothing (tests.test_pricing.PricingTest.test_discount_zero_changes_nothing) ... ok
+test_invalid_discount_raises (tests.test_pricing.PricingTest.test_invalid_discount_raises) ... ok
+test_subtotal_adds_line_totals (tests.test_pricing.PricingTest.test_subtotal_adds_line_totals) ... ok
+test_total_is_subtotal_plus_vat (tests.test_pricing.PricingTest.test_total_is_subtotal_plus_vat) ... ok
+test_vat_is_rounded_once_on_the_subtotal (tests.test_pricing.PricingTest.test_vat_is_rounded_once_on_the_subtotal) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.533s
+
+OK
