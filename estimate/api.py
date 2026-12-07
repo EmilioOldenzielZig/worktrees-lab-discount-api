@@ -40,6 +40,7 @@ def estimate(payload: object) -> dict:
     discount = payload.get("discount", 0)
     if not _whole_number(discount):
         raise ValueError("discount must be a whole percentage")
+    discount = max(0, min(100, discount))
 
     net = subtotal_cents(items)
     off = discount_cents(net, discount)
