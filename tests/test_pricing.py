@@ -16,7 +16,6 @@ class PricingTest(unittest.TestCase):
         items = [LineItem("Wall tiles", 12, 4250), LineItem("Sink and tap", 1, 38900)]
         self.assertEqual(total_cents(items), 89900 + 17081)
 
-
     def test_discount_zero_changes_nothing(self):
         items = [LineItem("Wall tiles", 12, 4250), LineItem("Sink and tap", 1, 38900)]
         self.assertEqual(total_cents(items, discount=0), total_cents(items))
