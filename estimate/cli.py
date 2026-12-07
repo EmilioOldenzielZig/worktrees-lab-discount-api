@@ -1,0 +1,19 @@
+import argparse
+import json
+
+from .pricing import LineItem
+from .render import to_text
+
+
+def load(path: str) -> list[LineItem]:
+    with open(path, encoding="utf-8") as f:
+        return [LineItem(**row) for row in json.load(f)["items"]]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="estimate", description="Print a renovation estimate.")
+    parser.add_argument("file", help="JSON file with line items")
+    args = parser.parse_args(argv)
+
+    print(to_text(load(args.file)))
+    return 0
