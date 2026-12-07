@@ -3,7 +3,7 @@
 **15 minutes, in pairs.** An agent opened a pull request: it adds a small discount API and a web page to the
 renovation estimate. You decide: **approve**, **send back**, or **a person reads the code**. You decide from the PR
 page only: the description, the file list, the commits, the checks and the attached evidence. **Don't open the
-**Files changed** tab until you've decided.**
+Files changed tab until you've decided.**
 
 | | |
 |---|---|
