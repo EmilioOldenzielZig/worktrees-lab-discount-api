@@ -1,6 +1,6 @@
 # Lesson 5, part 2: Approve or send back
 
-**15 minutes, in pairs.** An agent opened a pull request: it adds a small discount API and a web page to the
+**15 minutes, on your own.** An agent opened a pull request: it adds a small discount API and a web page to the
 renovation estimate. You decide: **approve**, **send back**, or **a person reads the code**. You decide from the PR
 page only: the description, the file list, the commits, the checks and the attached evidence. **Don't open the
 Files changed tab until you've decided.**
@@ -84,15 +84,13 @@ description's word for a handle if a tab can prove it: for example, check **Comm
 
 Missing evidence is a reason to send it back, not a reason to start reading.
 
-### 4. Swap with a partner: same call? (4 min)
+### 4. Check yourself: did the evidence tell the truth? (4 min)
 
-Compare your decision and your table with your partner's. Where you differ, which handle did each of you weigh
-differently? Agree on one decision, or write down why you can't.
-
-Only now open **Files changed** and the answers below, and check whether the evidence told the truth.
+Only now open **Files changed** and the answer below. Does the diff match what the PR page claimed? Where your
+decision or table differs from the answer, which handle did you weigh differently?
 
 <details>
-<summary>Our answer (open after you have decided and compared)</summary>
+<summary>Our answer (open after you have decided)</summary>
 
 **Approve.** All seven handles are present and the blast radius is small.
 
@@ -116,7 +114,7 @@ JSON contract matters, and runtime proof and a peer review are the minimum. This
 
 - [ ] One decision, with the handle that decided it.
 - [ ] The seven-handles table filled in, with where you found each piece of evidence.
-- [ ] You compared it with a partner.
+- [ ] You checked your decision against the diff and the answer.
 
 Thumbs-up in Teams when done. Raise your hand when stuck.
 
