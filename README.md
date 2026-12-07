@@ -118,6 +118,25 @@ Claude Code asks whether to keep or remove its worktree when you exit the sessio
 
 Finished early? Do [`tasks/review.md`](tasks/review.md): let a fresh session review a branch against its task, and compare that review with your own.
 
+## Discount API and web page
+
+A small JSON API and web page on top of the same pricing code. Standard library only, so still nothing to install.
+
+```sh
+python3 -m estimate.api                      # Serving on http://127.0.0.1:8000/
+```
+
+Open http://127.0.0.1:8000/, enter a discount and click **Calculate**. Or call the API directly:
+
+```sh
+curl -s -X POST http://127.0.0.1:8000/api/estimate -H "Content-Type: application/json" \
+  -d '{"items": [{"description": "Sink and tap", "quantity": 1, "unit_price_cents": 38900}], "discount": 10}'
+```
+
+`POST /api/estimate` takes `items` (as in `examples/kitchen.json`) and an optional whole-percentage `discount` (0-100,
+default 0). It returns `subtotal_cents`, `discount_cents`, `vat_cents`, `total_cents` and the same amounts as text in
+`formatted`. Invalid input returns `400` with an `error` message.
+
 ## Cheat sheet
 
 Plain git, run from `worktrees-lab/`; works with any agent:

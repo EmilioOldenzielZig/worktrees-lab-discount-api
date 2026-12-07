@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Renovation estimate</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; color: #1f2328; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    textarea { width: 100%; height: 11rem; font-family: ui-monospace, monospace; font-size: .85rem; }
+    input { width: 5rem; }
+    button { margin-top: 1rem; padding: .5rem 1rem; }
+    table { margin-top: 1.5rem; border-collapse: collapse; min-width: 20rem; }
+    td { padding: .25rem .5rem; } td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.total td { font-weight: 700; border-top: 1px solid #1f2328; }
+    #error { margin-top: 1rem; color: #cf222e; }
+  </style>
+</head>
+<body>
+  <h1>Renovation estimate</h1>
+  <form id="form">
+    <label for="items">Line items (JSON, amounts in whole cents)</label>
+    <textarea id="items" spellcheck="false">[
+  {"description": "Remove old tiles (m2)", "quantity": 12, "unit_price_cents": 1800},
+  {"description": "Wall tiles (m2)", "quantity": 12, "unit_price_cents": 4250},
+  {"description": "Tiler labour (hours)", "quantity": 10, "unit_price_cents": 5500},
+  {"description": "Sink and tap", "quantity": 1, "unit_price_cents": 38900}
+]</textarea>
+    <label for="discount">Discount (%)</label>
+    <input id="discount" type="number" step="1" value="0">
+    <button type="submit">Calculate</button>
+  </form>
+  <p id="error" role="alert"></p>
+  <table id="result" hidden>
+    <tbody>
+      <tr><td>Subtotal</td><td id="subtotal"></td></tr>
+      <tr id="discount-row"><td id="discount-label">Discount</td><td id="discount-amount"></td></tr>
+      <tr><td>VAT</td><td id="vat"></td></tr>
+      <tr class="total"><td>Total</td><td id="total"></td></tr>
+    </tbody>
+  </table>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    $("form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      $("error").textContent = "";
+      $("result").hidden = true;
+      let items;
+      try {
+        items = JSON.parse($("items").value);
+      } catch {
+        $("error").textContent = "Line items are not valid JSON.";
+        return;
+      }
+      const discount = Number($("discount").value);
+      const response = await fetch("/api/estimate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items, discount }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        $("error").textContent = data.error;
+        return;
+      }
+      $("subtotal").textContent = data.formatted.subtotal;
+      $("discount-row").hidden = data.discount_percent === 0;
+      $("discount-label").textContent = `Discount (${data.discount_percent}%)`;
+      $("discount-amount").textContent = `-${data.formatted.discount}`;
+      $("vat").textContent = data.formatted.vat;
+      $("total").textContent = data.formatted.total;
+      $("result").hidden = false;
+    });
+  </script>
+</body>
+</html>
